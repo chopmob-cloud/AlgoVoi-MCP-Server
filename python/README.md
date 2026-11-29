@@ -95,4 +95,4 @@ ALGOVOI_PAYOUT_ADDRESS=... \
 
 ## License
 
-Business Source License 1.1 — see [LICENSE](../../LICENSE).
+Apache License, Version 2.0. See [LICENSE](../../LICENSE).

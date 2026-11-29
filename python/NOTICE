@@ -1,0 +1,13 @@
+algovoi-mcp
+Copyright 2026 AlgoVoi (chopmob@gmail.com)
+
+Licensed under the Apache License, Version 2.0.
+You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0
+
+MCP server exposing AlgoVoi payment and trust tools to any MCP client. Built on the
+AlgoVoi substrate's RFC 8785 JCS + SHA-256 canonicalisation discipline (imported by
+hash, not modified), specified in IETF Internet-Draft
+draft-hopley-x402-canonicalisation-jcs-v1 (sole AlgoVoi authorship).
+
+When redistributing this work or derivative works, retain this NOTICE per
+Apache License, Version 2.0, Section 4(d).

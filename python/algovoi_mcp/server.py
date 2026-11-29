@@ -280,7 +280,11 @@ def tool_verify_mpp_receipt(
     client: AlgoVoiClient, args: VerifyMppReceiptInput
 ) -> dict:
     resp = client.verify_mpp_receipt(args.resource_id, args.tx_id, args.network)
-    return {"verified": bool(resp.get("verified") or resp.get("valid"))}
+    result: dict = {"verified": bool(resp.get("verified") or resp.get("valid"))}
+    if resp.get("settlement_attestation"):
+        result["settlement_attestation"]     = resp["settlement_attestation"]
+        result["settlement_attestation_jws"] = resp.get("settlement_attestation_jws")
+    return result
 
 
 def tool_verify_x402_proof(
@@ -385,7 +389,11 @@ def tool_verify_ap2_payment(
     client: AlgoVoiClient, args: VerifyAp2PaymentInput
 ) -> dict:
     resp = client.verify_ap2_payment(args.mandate_id, args.tx_id, args.network)
-    return {"verified": bool(resp.get("verified") or resp.get("valid"))}
+    result: dict = {"verified": bool(resp.get("verified") or resp.get("valid"))}
+    if resp.get("settlement_attestation"):
+        result["settlement_attestation"]     = resp["settlement_attestation"]
+        result["settlement_attestation_jws"] = resp.get("settlement_attestation_jws")
+    return result
 
 
 # ── 12. fetch_agent_card ─────────────────────────────────────────────────────

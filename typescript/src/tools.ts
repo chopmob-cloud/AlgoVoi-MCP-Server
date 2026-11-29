@@ -289,9 +289,14 @@ export async function verifyMppReceipt(
     args.tx_id,
     args.network
   );
-  return {
+  const result: Record<string, unknown> = {
     verified: Boolean((resp as any).verified ?? (resp as any).valid),
   };
+  if ((resp as any).settlement_attestation) {
+    result.settlement_attestation     = (resp as any).settlement_attestation;
+    result.settlement_attestation_jws = (resp as any).settlement_attestation_jws ?? null;
+  }
+  return result;
 }
 
 // ── 8. verify_x402_proof ──────────────────────────────────────────────────────
@@ -404,9 +409,14 @@ export async function verifyAp2Payment(
   args: VerifyAp2PaymentInput
 ) {
   const resp = await client.verifyAp2Payment(args.mandate_id, args.tx_id, args.network);
-  return {
+  const result: Record<string, unknown> = {
     verified: Boolean((resp as any).verified ?? (resp as any).valid),
   };
+  if ((resp as any).settlement_attestation) {
+    result.settlement_attestation     = (resp as any).settlement_attestation;
+    result.settlement_attestation_jws = (resp as any).settlement_attestation_jws ?? null;
+  }
+  return result;
 }
 
 // ── 12. fetch_agent_card ──────────────────────────────────────────────────────
