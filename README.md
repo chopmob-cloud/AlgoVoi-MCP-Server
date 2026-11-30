@@ -1,6 +1,6 @@
 # AlgoVoi MCP Server
 
-[![PyPI](https://img.shields.io/pypi/v/algovoi-mcp?label=PyPI)](https://pypi.org/project/algovoi-mcp/)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE) [![PyPI](https://img.shields.io/pypi/v/algovoi-mcp?label=PyPI)](https://pypi.org/project/algovoi-mcp/)
 [![npm](https://img.shields.io/npm/v/@algovoi/mcp-server?label=npm)](https://www.npmjs.com/package/@algovoi/mcp-server)
 [![Apache-2.0](https://img.shields.io/badge/license-Apache%202.0-green)](./LICENSE)
 [![Agent Trust Bench](https://img.shields.io/badge/Agent_Trust_Bench-128%2F138_Passed-238636)](https://agent-trust-bench.algovoi.co.uk)
