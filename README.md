@@ -165,3 +165,11 @@ python smoke_stdio.py
 ---
 
 Licensed under the [Apache License, Version 2.0](./LICENSE).
+
+## Related
+
+<!-- related:begin -->
+- [`algovoi-platform`](https://github.com/chopmob-cloud/algovoi-platform): the payment rails and verifiable compliance estate
+- [`elizaos-plugin-algovoi`](https://github.com/chopmob-cloud/elizaos-plugin-algovoi): the ElizaOS A2A payment plugin
+- [`AlgoVoi-Platform-Adapters`](https://github.com/chopmob-cloud/AlgoVoi-Platform-Adapters): ecommerce, marketplace and no-code adapters for the gateway
+<!-- related:end -->
