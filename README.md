@@ -169,7 +169,14 @@ Licensed under the [Apache License, Version 2.0](./LICENSE).
 ## Related
 
 <!-- related:begin -->
+Part of the AlgoVoi **agents** category — [browse the agents category](https://github.com/chopmob-cloud?tab=repositories&q=topic%3Aagents).
+
 - [`algovoi-platform`](https://github.com/chopmob-cloud/algovoi-platform): the payment rails and verifiable compliance estate
 - [`elizaos-plugin-algovoi`](https://github.com/chopmob-cloud/elizaos-plugin-algovoi): the ElizaOS A2A payment plugin
 - [`AlgoVoi-Platform-Adapters`](https://github.com/chopmob-cloud/AlgoVoi-Platform-Adapters): ecommerce, marketplace and no-code adapters for the gateway
+- [`AlgoVoi-A2A-Artifact`](https://github.com/chopmob-cloud/AlgoVoi-A2A-Artifact): artifact_ref: a deterministic, content-addressed reference to an A2A Task output
+- [`AlgoVoi-A2A-Card`](https://github.com/chopmob-cloud/AlgoVoi-A2A-Card): card_ref: a deterministic, content-addressed reference to an A2A AgentCard
+- [`algovoi-a2a-glink`](https://github.com/chopmob-cloud/algovoi-a2a-glink): AlgoVoi gibberlink + A2A reference
+- [`AlgoVoi-A2A-Task`](https://github.com/chopmob-cloud/AlgoVoi-A2A-Task): task_ref: a deterministic, content-addressed reference to an A2A Task delegation
+- [`algovoi-compliance-gate-a2a`](https://github.com/chopmob-cloud/algovoi-compliance-gate-a2a): Open, A2A-interoperable AlgoVoi Compliance Gate
 <!-- related:end -->
