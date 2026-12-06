@@ -75,6 +75,27 @@ from .schemas import (
 
 MAX_WEBHOOK_BODY = 64 * 1024
 
+
+def _require_payout_address(client: AlgoVoiClient, network: str) -> str:
+    """Payout address for a network, or raise when none is set.
+
+    The three challenge/mandate builders (generate_mpp_challenge,
+    generate_x402_challenge, generate_ap2_mandate) construct their output
+    locally — no Cloud round-trip — and take the receiver from
+    payout_address_for(). In Cloud mode the dashboard holds the payout and
+    the server cannot read it, so an unconfigured network would otherwise
+    emit an empty receiver silently. Fail loudly instead.
+    """
+    addr = client.payout_address_for(network)
+    if not addr:
+        env_var = "ALGOVOI_PAYOUT_" + network.replace("_mainnet", "").upper()
+        raise ValueError(
+            f"No payout address configured for network '{network}'. This tool "
+            "builds the challenge locally and cannot read Cloud-managed payouts; "
+            f"set {env_var} (or ALGOVOI_PAYOUT_ADDRESS) and restart the server."
+        )
+    return addr
+
 # ── Response-model toggle (ALGOVOI_MODE env var) ──────────────────────────────
 #
 # "substrate" (default): tools emit AlgoVoi substrate primitives — action_ref,
@@ -229,7 +250,7 @@ def tool_generate_mpp_challenge(
             "scheme":   "algovoi",
             "network":  CAIP2[n],
             "asset":    NETWORK_INFO[n]["asset_id"],
-            "receiver": client.payout_address_for(n),
+            "receiver": _require_payout_address(client, n),
             "amount":   str(args.amount_microunits),
             "decimals": NETWORK_INFO[n]["decimals"],
         }
@@ -312,7 +333,7 @@ def tool_generate_x402_challenge(
         "resource":          args.resource,
         "description":       args.description or "",
         "mimeType":          "application/json",
-        "payTo":             client.payout_address_for(network),
+        "payTo":             _require_payout_address(client, network),
         "maxTimeoutSeconds": expires_in,
         "asset":             net_info["asset_id"],
         "decimals":          net_info["decimals"],
@@ -355,7 +376,7 @@ def tool_generate_ap2_mandate(
         "type":       "PaymentMandate",
         "mandate_id": mandate_id,
         "payee": {
-            "address":  client.payout_address_for(network),
+            "address":  _require_payout_address(client, network),
             "network":  CAIP2[network],
             "asset_id": net_info["asset_id"],
         },

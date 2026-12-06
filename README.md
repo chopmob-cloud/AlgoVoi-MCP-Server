@@ -81,6 +81,8 @@ The underlying API always returns substrate fields (they are additive) — `stan
 
 Every payment Claude creates appears in your Cloud dashboard alongside payments from every other platform. One place to see everything.
 
+> **Note.** Three tools build their 402 output locally rather than calling the Cloud: `generate_mpp_challenge`, `generate_x402_challenge` and `generate_ap2_mandate`. They need a payout address on the machine, so set `ALGOVOI_PAYOUT_<CHAIN>` (or `ALGOVOI_PAYOUT_ADDRESS`) even in Cloud mode if you use them; the server fails with a clear error rather than emit an empty receiver.
+
 Sign up free at [dash.algovoi.co.uk](https://dash.algovoi.co.uk).
 
 ---
@@ -112,7 +114,7 @@ Both packages read the same env vars:
 | `ALGOVOI_PAYOUT_TEMPO_TESTNET` | — | Tempo testnet payout address |
 | `ALGOVOI_PAYOUT_ARC_TESTNET` | — | ARC testnet payout address |
 | `ALGOVOI_WEBHOOK_SECRET` | — | For `verify_webhook` |
-| `ALGOVOI_API_BASE` | — | Override the AlgoVoi API base URL (default: `https://api.algovoi.co.uk`) |
+| `ALGOVOI_API_BASE` | — | Override the AlgoVoi API base URL (default: `https://cloud.algovoi.co.uk`; set to `https://api.algovoi.co.uk` for Direct mode) |
 | `ALGOVOI_MODE` | — | Response model: `substrate` (default) or `standard` — see "Response model" above |
 
 **\*** At least one per-chain address (or `ALGOVOI_PAYOUT_ADDRESS` as fallback) is required. Testnet vars are optional — if unset, the mainnet sibling address is reused.
@@ -129,6 +131,7 @@ Sign up at [www.algovoi.co.uk](https://www.algovoi.co.uk) to get your API key an
       "args": ["-y", "@algovoi/mcp-server"],
       "env": {
         "ALGOVOI_API_KEY": "algv_...",
+        "ALGOVOI_API_BASE": "https://api.algovoi.co.uk",
         "ALGOVOI_TENANT_ID": "...",
         "ALGOVOI_PAYOUT_ALGORAND": "<your-algorand-address>",
         "ALGOVOI_PAYOUT_VOI":      "<your-voi-address>",

@@ -68,6 +68,29 @@ export function _resetIdempotencyCacheForTests() {
   (IDEMPOTENCY as unknown as { store: Map<string, unknown> }).store?.clear?.();
 }
 
+/**
+ * Payout address for a network, or throw a clear error when none is set.
+ *
+ * The three challenge/mandate builders (generate_mpp_challenge,
+ * generate_x402_challenge, generate_ap2_mandate) construct their output
+ * locally — no Cloud round-trip — and take the receiver from
+ * payoutAddressFor(). In Cloud mode the dashboard holds the payout and the
+ * server cannot read it, so an unconfigured network would otherwise emit
+ * payTo: "" silently. Fail loudly instead.
+ */
+function requirePayoutAddress(client: AlgoVoiClient, network: string): string {
+  const addr = client.payoutAddressFor(network);
+  if (!addr) {
+    const envVar = `ALGOVOI_PAYOUT_${network.replace(/_mainnet$/, "").toUpperCase()}`;
+    throw new Error(
+      `No payout address configured for network '${network}'. This tool builds ` +
+        `the challenge locally and cannot read Cloud-managed payouts; set ` +
+        `${envVar} (or ALGOVOI_PAYOUT_ADDRESS) and restart the server.`
+    );
+  }
+  return addr;
+}
+
 // ── 1. create_payment_link ────────────────────────────────────────────────────
 
 export async function createPaymentLink(
@@ -233,7 +256,7 @@ export function generateMppChallenge(
     scheme:   "algovoi",
     network:  CAIP2[n],
     asset:    NETWORK_INFO[n as Network].asset_id,
-    receiver: client.payoutAddressFor(n),
+    receiver: requirePayoutAddress(client, n),
     amount:   String(args.amount_microunits),
     decimals: NETWORK_INFO[n as Network].decimals,
   }));
@@ -330,7 +353,7 @@ export function generateX402Challenge(
     resource:          args.resource,
     description:       args.description ?? "",
     mimeType:          "application/json",
-    payTo:             client.payoutAddressFor(network),
+    payTo:             requirePayoutAddress(client, network),
     maxTimeoutSeconds: expiresIn,
     asset:             info.asset_id,
     decimals:          info.decimals,
@@ -374,7 +397,7 @@ export function generateAp2Mandate(
     type:        "PaymentMandate",
     mandate_id:  mandateId,
     payee: {
-      address:  client.payoutAddressFor(network),
+      address:  requirePayoutAddress(client, network),
       network:  CAIP2[network],
       asset_id: info.asset_id,
     },

@@ -862,3 +862,36 @@ describe("stripSubstrate", () => {
     expect(stripSubstrate("x")).toBe("x");
   });
 });
+
+// ── Cloud-mode empty payout guard ─────────────────────────────────────────────
+// The three 402 builders run locally and read the payout address on the
+// machine. With no payout configured (Cloud mode as Option A documents it)
+// they must raise, not emit an empty receiver.
+
+function makeCloudClient() {
+  return new AlgoVoiClient({
+    apiBase: "https://cloud.algovoi.co.uk",
+    apiKey: "algv_test",
+    tenantId: "",
+    payoutAddresses: {},
+  });
+}
+
+describe("empty payout address guard", () => {
+  const cloud = () => makeCloudClient();
+  it("generateMppChallenge throws instead of emitting an empty receiver", () => {
+    expect(() =>
+      generateMppChallenge(cloud(), { resource_id: "r1", amount_microunits: 1000 } as any)
+    ).toThrow(/No payout address configured/);
+  });
+  it("generateX402Challenge throws instead of emitting an empty payTo", () => {
+    expect(() =>
+      generateX402Challenge(cloud(), { resource: "https://x/r", amount_microunits: 1000 } as any)
+    ).toThrow(/No payout address configured/);
+  });
+  it("generateAp2Mandate throws instead of emitting an empty payee address", () => {
+    expect(() =>
+      generateAp2Mandate(cloud(), { resource_id: "r1", amount_microunits: 1000 } as any)
+    ).toThrow(/No payout address configured/);
+  });
+});

@@ -6,12 +6,12 @@
     "url": "https://github.com/chopmob-cloud/algovoi-mcp-server",
     "source": "github"
   },
-  "version": "1.7.2",
+  "version": "1.7.3",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@algovoi/mcp-server",
-      "version": "1.7.2",
+      "version": "1.7.3",
       "transport": {
         "type": "stdio"
       },
@@ -65,7 +65,7 @@
     {
       "registryType": "pypi",
       "identifier": "algovoi-mcp",
-      "version": "1.7.2",
+      "version": "1.7.3",
       "transport": {
         "type": "stdio"
       },

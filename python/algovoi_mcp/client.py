@@ -101,7 +101,7 @@ class AlgoVoiClient:
     # ── HTTP primitives ────────────────────────────────────────────────────
 
     # Cloudflare (and some CDNs) block the default "Python-urllib/3.x" UA.
-    _UA = "algovoi-mcp/1.7.0"
+    _UA = "algovoi-mcp/1.7.3"
 
     def _post(
         self,

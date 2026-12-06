@@ -191,7 +191,7 @@ const client = new AlgoVoiClient({
 // ── MCP server ────────────────────────────────────────────────────────────────
 
 const server = new Server(
-  { name: "algovoi-mcp-server", version: "1.7.0" },
+  { name: "algovoi-mcp-server", version: "1.7.3" },
   { capabilities: { tools: {} } }
 );
 

@@ -703,3 +703,31 @@ class TestVerifyAp2Payment:
     def test_bad_network_rejected_by_schema(self):
         with pytest.raises(ValidationError):
             VerifyAp2PaymentInput(mandate_id="a" * 16, tx_id="TX1", network="bitcoin")  # type: ignore[arg-type]
+
+
+# ── Cloud-mode empty payout guard ─────────────────────────────────────────────
+# The three 402 builders run locally and read the payout address on the
+# machine. With no payout configured (Cloud mode as Option A documents it)
+# they must raise, not emit an empty receiver.
+
+class TestEmptyPayoutGuard:
+    def test_mpp_challenge_raises_without_payout(self):
+        c = make_client(payout_addresses={})
+        with pytest.raises(ValueError, match="No payout address configured"):
+            server.tool_generate_mpp_challenge(
+                c, GenerateMppChallengeInput(resource_id="kb", amount_microunits=10_000)
+            )
+
+    def test_x402_challenge_raises_without_payout(self):
+        c = make_client(payout_addresses={})
+        with pytest.raises(ValueError, match="No payout address configured"):
+            server.tool_generate_x402_challenge(
+                c, GenerateX402ChallengeInput(resource="https://x/r", amount_microunits=10_000)
+            )
+
+    def test_ap2_mandate_raises_without_payout(self):
+        c = make_client(payout_addresses={})
+        with pytest.raises(ValueError, match="No payout address configured"):
+            server.tool_generate_ap2_mandate(
+                c, GenerateAp2MandateInput(resource_id="kb", amount_microunits=10_000)
+            )
