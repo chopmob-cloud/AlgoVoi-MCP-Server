@@ -84,15 +84,20 @@ function optionalEnv(name: string): string | undefined {
   return v && v.trim() ? v.trim() : undefined;
 }
 
+// Cloud mode: when API base targets AlgoVoi Cloud, tenant ID and payout addresses
+// are resolved server-side from the algv_ key — they are not required locally.
+const API_BASE     = process.env.ALGOVOI_API_BASE || "https://cloud.algovoi.co.uk";
+const IS_CLOUD     = API_BASE.includes("cloud.algovoi.co.uk");
+
 const API_KEY      = requireEnv("ALGOVOI_API_KEY");
-const TENANT_ID    = requireEnv("ALGOVOI_TENANT_ID");
-const API_BASE     = process.env.ALGOVOI_API_BASE || "https://api.algovoi.co.uk";
+const TENANT_ID    = IS_CLOUD ? (optionalEnv("ALGOVOI_TENANT_ID") ?? "") : requireEnv("ALGOVOI_TENANT_ID");
 const WEBHOOK_SECRET = process.env.ALGOVOI_WEBHOOK_SECRET;
 
 // Per-chain payout addresses. Per-chain vars take priority; ALGOVOI_PAYOUT_ADDRESS
 // acts as a universal fallback for any chain not individually configured.
 // Testnet-specific vars allow separate testnet wallets; unset testnet keys
 // fall back to their mainnet sibling automatically.
+// In Cloud mode these are optional — the Cloud dashboard manages them.
 const PAYOUT_FALLBACK = optionalEnv("ALGOVOI_PAYOUT_ADDRESS");
 const PAYOUT_ADDRESSES: Record<string, string> = {};
 const CHAIN_ENV: [string, string][] = [
@@ -134,7 +139,7 @@ for (const [testnetKey, mainnetKey] of Object.entries(MAINNET_SIBLING)) {
     PAYOUT_ADDRESSES[testnetKey] = PAYOUT_ADDRESSES[mainnetKey];
   }
 }
-if (Object.keys(PAYOUT_ADDRESSES).length === 0) {
+if (!IS_CLOUD && Object.keys(PAYOUT_ADDRESSES).length === 0) {
   process.stderr.write(
     "\n[algovoi-mcp] no payout address configured.\n" +
     "Set ALGOVOI_PAYOUT_ALGORAND, ALGOVOI_PAYOUT_VOI, ALGOVOI_PAYOUT_HEDERA,\n" +

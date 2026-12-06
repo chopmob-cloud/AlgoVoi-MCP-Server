@@ -1692,8 +1692,11 @@ def build_server(
 async def run_stdio() -> None:
     """Read env vars, build server, and run stdio transport."""
     api_key        = _require_env("ALGOVOI_API_KEY")
-    tenant_id      = _require_env("ALGOVOI_TENANT_ID")
-    api_base       = os.environ.get("ALGOVOI_API_BASE", "https://api.algovoi.co.uk")
+    api_base       = os.environ.get("ALGOVOI_API_BASE", "https://cloud.algovoi.co.uk")
+    # Cloud mode: when API base targets AlgoVoi Cloud, tenant ID and payout addresses
+    # are resolved server-side from the algv_ key — they are not required locally.
+    is_cloud       = "cloud.algovoi.co.uk" in api_base
+    tenant_id      = os.environ.get("ALGOVOI_TENANT_ID", "").strip() if is_cloud else _require_env("ALGOVOI_TENANT_ID")
     webhook_secret = os.environ.get("ALGOVOI_WEBHOOK_SECRET")
     enabled_tools  = _parse_enabled_tools(os.environ.get("MCP_ENABLED_TOOLS"))
 
@@ -1711,6 +1714,7 @@ async def run_stdio() -> None:
     # ALGOVOI_PAYOUT_ADDRESS acts as a universal fallback.
     # Testnet-specific vars (_TESTNET / _SEPOLIA / _DEVNET) allow separate
     # testnet payout wallets; if unset the mainnet address is reused.
+    # In Cloud mode these are optional — the Cloud dashboard manages them.
     payout_fallback = os.environ.get("ALGOVOI_PAYOUT_ADDRESS", "").strip() or None
     chain_env = [
         # Mainnet
@@ -1751,7 +1755,7 @@ async def run_stdio() -> None:
     for testnet_key, mainnet_key in _mainnet_sibling.items():
         if testnet_key not in payout_addresses and mainnet_key in payout_addresses:
             payout_addresses[testnet_key] = payout_addresses[mainnet_key]
-    if not payout_addresses:
+    if not is_cloud and not payout_addresses:
         sys.stderr.write(
             "\n[algovoi-mcp] no payout address configured.\n"
             "Set ALGOVOI_PAYOUT_ALGORAND, ALGOVOI_PAYOUT_VOI, ALGOVOI_PAYOUT_HEDERA,\n"
